@@ -167,8 +167,8 @@ function renderHome(){
   const body = `
     <div class="card" style="text-align:center">
       <div style="font-size:40px;display:flex;justify-content:center;gap:6px">${avatarEmoji}${petEmoji}</div>
-      <h1 class="font-display" style="font-size:30px;margin:8px 0 4px">${pvClassId==='5'?'Santoor':'Poorvi'}</h1>
-      <p style="color:var(--muted);max-width:520px;margin:0 auto">${pvClassId==='5'?'Poems and stories full of fun, colour, and everyday wonder — five units of English literature to read closely and enjoy.':'Stories, poems and real lives — five units of English literature, read closely and felt fully.'}</p>
+      <h1 class="font-display" style="font-size:30px;margin:8px 0 4px">${({'1':'Mridang','2':'Mridang','3':'Santoor','5':'Santoor'})[pvClassId]||'Poorvi'}</h1>
+      <p style="color:var(--muted);max-width:520px;margin:0 auto">${({'1':'Songs, rhymes and stories about family, farm, food and seasons — four fun units of English.','2':'Poems and stories about friends, towns, clouds and harmony — five fun units of English.','3':'Poems and stories about friends, toys, food and the sky — four units of English to read and enjoy.','5':'Poems and stories full of fun, colour, and everyday wonder — five units of English literature to read closely and enjoy.'})[pvClassId]||'Stories, poems and real lives — five units of English literature, read closely and felt fully.'}</p>
       <div style="margin-top:18px">
         ${curTarget?`<a class="btn btn-primary" href="#/pv/lesson/${curTarget.w.id}/${curTarget.l.id}">${doneLessons?'Continue':'Start'} the adventure →</a>`:`<div class="btn btn-primary" style="display:inline-block">🏆 All missions recovered!</div>`}
       </div>

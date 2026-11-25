@@ -167,8 +167,8 @@ function renderHome(){
   const body = `
     <div class="card" style="text-align:center">
       <div style="font-size:40px;display:flex;justify-content:center;gap:6px">${avatarEmoji}${petEmoji}</div>
-      <h1 class="font-display" style="font-size:30px;margin:8px 0 4px">${hiClassId==='5'?'वीणा':'मल्हार'}</h1>
-      <p style="color:var(--muted);max-width:520px;margin:0 auto">${hiClassId==='5'?'कविता, कहानी और पत्र — बारह पाठों की इस यात्रा में हर भाव, हर पंक्ति को गहराई से महसूस करें।':'कविता, कहानी, पत्र और उद्बोधन — दस अध्यायों की इस साहित्यिक यात्रा में हर भाव, हर पंक्ति को गहराई से महसूस करें।'}</p>
+      <h1 class="font-display" style="font-size:30px;margin:8px 0 4px">${({'1':'सारंगी','2':'सारंगी','3':'वीणा','5':'वीणा'})[hiClassId]||'मल्हार'}</h1>
+      <p style="color:var(--muted);max-width:520px;margin:0 auto">${({'1':'कविता, कहानी और खेल-गीत — परिवार, जीव-जगत, खान-पान, त्योहार और हरी-भरी दुनिया की पाँच इकाइयों की सैर।','2':'कविता, कहानी और खेल-गीत — परिवार, रंग, हरी-भरी धरती, मित्रता और आकाश की पाँच इकाइयों की सैर।','3':'कविता, कहानी और संवाद — पर्यावरण, मित्र, खेल, अपने-अपने काम और अपने देश की पाँच इकाइयों की यात्रा।','5':'कविता, कहानी और पत्र — बारह पाठों की इस यात्रा में हर भाव, हर पंक्ति को गहराई से महसूस करें।'})[hiClassId]||'कविता, कहानी, पत्र और उद्बोधन — दस अध्यायों की इस साहित्यिक यात्रा में हर भाव, हर पंक्ति को गहराई से महसूस करें।'}</p>
       <div style="margin-top:18px">
         ${curTarget?`<a class="btn btn-primary" href="#/hi/lesson/${curTarget.w.id}/${curTarget.l.id}">${doneLessons?'Continue':'Start'} the adventure →</a>`:`<div class="btn btn-primary" style="display:inline-block">🏆 All missions recovered!</div>`}
       </div>

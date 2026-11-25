@@ -169,8 +169,8 @@ function renderHome(){
   const body = `
     <div class="card" style="text-align:center">
       <div style="font-size:40px;display:flex;justify-content:center;gap:6px">${avatarEmoji}${petEmoji}</div>
-      <h1 class="font-display" style="font-size:30px;margin:8px 0 4px">${scClassId==='5'?'Our Wondrous World':'Curiosity Quest'}</h1>
-      <p style="color:var(--muted);max-width:520px;margin:0 auto">${scClassId==='5'?'Explore the world around you — water and rivers, food and health, the diversity of India, everyday energy, and our shared planet — through real stories and everyday discoveries.':'Become an investigator, not just a learner. Travel through thirteen realms of science — from invisible microbes to the mysteries of Earth and sky — and answer every "why?" along the way.'}</p>
+      <h1 class="font-display" style="font-size:30px;margin:8px 0 4px">${({'3':'Our Wondrous World','5':'Our Wondrous World'})[scClassId]||'Curiosity Quest'}</h1>
+      <p style="color:var(--muted);max-width:520px;margin:0 auto">${({'3':'Explore the world around you — families and festivals, plants and animals, water, food and health, and the things we make and use.','5':'Explore the world around you — water and rivers, food and health, the diversity of India, everyday energy, and our shared planet — through real stories and everyday discoveries.'})[scClassId]||'Become an investigator, not just a learner. Travel through thirteen realms of science — from invisible microbes to the mysteries of Earth and sky — and answer every "why?" along the way.'}</p>
       <div style="margin-top:18px">
         ${curTarget?`<a class="btn btn-primary" href="#/sc/lesson/${curTarget.w.id}/${curTarget.l.id}">${doneLessons?'Continue':'Start'} the adventure →</a>`:`<div class="btn btn-primary" style="display:inline-block">🏆 All missions recovered!</div>`}
       </div>

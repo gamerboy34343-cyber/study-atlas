@@ -1664,6 +1664,7 @@ button{font-family:inherit;cursor:pointer;}
 <script src="modules/gq.js"></script>
 <script src="modules/tq.js"></script>
 <script src="modules/science_curriculum.js"></script>
+<script src="modules/science_curriculum_3.js"></script>
 <script src="modules/science_curriculum_5.js"></script>
 <script src="modules/science_curriculum_6.js"></script>
 <script src="modules/science_curriculum_7.js"></script>
@@ -1678,6 +1679,8 @@ button{font-family:inherit;cursor:pointer;}
 <script src="modules/hindi_curriculum_6.js"></script>
 <script src="modules/hindi_curriculum_7.js"></script>
 <script src="modules/poorvi_curriculum.js"></script>
+<script src="modules/poorvi_curriculum_1.js"></script>
+<script src="modules/poorvi_curriculum_3.js"></script>
 <script src="modules/poorvi_curriculum_5.js"></script>
 <script src="modules/poorvi_curriculum_6.js"></script>
 <script src="modules/poorvi_curriculum_7.js"></script>
@@ -1764,9 +1767,9 @@ const SUBJECTS_INFO = [
 ];
 let activeSubject = null;
 const CLASSES = [
-  {id:'1', label:'Class 1', ready:['no']},
+  {id:'1', label:'Class 1', ready:['no','pv']},
   {id:'2', label:'Class 2', ready:['no']},
-  {id:'3', label:'Class 3', ready:['no']},
+  {id:'3', label:'Class 3', ready:['no','sc','pv']},
   {id:'4', label:'Class 4', ready:['ai']},
   {id:'5', label:'Class 5', ready:['no','sc','pv','hi','wq','hh','ii','et','re','ai']},
   {id:'6', label:'Class 6', ready:['no','sc','pv','hi','tz','rb','uq','pq','wt','ai']},
@@ -1937,6 +1940,13 @@ function subjectCardHtml(prefix, cls){
         <p>Water, health, incredible India, everyday energy &amp; our planet — Our Wondrous World.</p>
       </a>`;
     }
+    if(cls.id==='3'){
+      return `<a class="subject-card" href="${href}">
+        <div class="em">🌍</div>
+        <h3>The World Around Us</h3>
+        <p>Families, plants &amp; animals, water, food and the things we make — Our Wondrous World.</p>
+      </a>`;
+    }
     return `<a class="subject-card" href="${href}">
         <div class="em">🔬</div>
         <h3>Science</h3>
@@ -1948,6 +1958,20 @@ function subjectCardHtml(prefix, cls){
         <div class="em">🌈</div>
         <h3>Santoor</h3>
         <p>Poems &amp; stories full of fun and colour — English.</p>
+      </a>`;
+  }
+  if(prefix==='pv' && (cls.id==='1' || cls.id==='2')){
+    return `<a class="subject-card" href="#/pv">
+        <div class="em">🥁</div>
+        <h3>Mridang</h3>
+        <p>Rhymes, songs &amp; stories to read and enjoy — English.</p>
+      </a>`;
+  }
+  if(prefix==='pv' && cls.id==='3'){
+    return `<a class="subject-card" href="#/pv">
+        <div class="em">🌈</div>
+        <h3>Santoor</h3>
+        <p>Poems &amp; stories about friends, toys, food and the sky — English.</p>
       </a>`;
   }
   if(prefix==='hi' && cls.id==='5'){
