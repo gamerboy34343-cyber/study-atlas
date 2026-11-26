@@ -1675,11 +1675,15 @@ button{font-family:inherit;cursor:pointer;}
 <script src="modules/science_curriculum_6_hi.js"></script>
 <script src="modules/science_curriculum_7_hi.js"></script>
 <script src="modules/hindi_curriculum.js"></script>
+<script src="modules/hindi_curriculum_1.js"></script>
+<script src="modules/hindi_curriculum_2.js"></script>
+<script src="modules/hindi_curriculum_3.js"></script>
 <script src="modules/hindi_curriculum_5.js"></script>
 <script src="modules/hindi_curriculum_6.js"></script>
 <script src="modules/hindi_curriculum_7.js"></script>
 <script src="modules/poorvi_curriculum.js"></script>
 <script src="modules/poorvi_curriculum_1.js"></script>
+<script src="modules/poorvi_curriculum_2.js"></script>
 <script src="modules/poorvi_curriculum_3.js"></script>
 <script src="modules/poorvi_curriculum_5.js"></script>
 <script src="modules/poorvi_curriculum_6.js"></script>
@@ -1767,9 +1771,9 @@ const SUBJECTS_INFO = [
 ];
 let activeSubject = null;
 const CLASSES = [
-  {id:'1', label:'Class 1', ready:['no','pv']},
-  {id:'2', label:'Class 2', ready:['no']},
-  {id:'3', label:'Class 3', ready:['no','sc','pv']},
+  {id:'1', label:'Class 1', ready:['no','pv','hi']},
+  {id:'2', label:'Class 2', ready:['no','pv','hi']},
+  {id:'3', label:'Class 3', ready:['no','sc','pv','hi']},
   {id:'4', label:'Class 4', ready:['ai']},
   {id:'5', label:'Class 5', ready:['no','sc','pv','hi','wq','hh','ii','et','re','ai']},
   {id:'6', label:'Class 6', ready:['no','sc','pv','hi','tz','rb','uq','pq','wt','ai']},
@@ -1972,6 +1976,20 @@ function subjectCardHtml(prefix, cls){
         <div class="em">🌈</div>
         <h3>Santoor</h3>
         <p>Poems &amp; stories about friends, toys, food and the sky — English.</p>
+      </a>`;
+  }
+  if(prefix==='hi' && (cls.id==='1' || cls.id==='2')){
+    return `<a class="subject-card" href="#/hi">
+        <div class="em">🎻</div>
+        <h3>सारंगी</h3>
+        <p>कविता, कहानी और खेल-गीत — हिंदी।</p>
+      </a>`;
+  }
+  if(prefix==='hi' && cls.id==='3'){
+    return `<a class="subject-card" href="#/hi">
+        <div class="em">🪕</div>
+        <h3>वीणा</h3>
+        <p>कविता, कहानी और संवाद — हिंदी।</p>
       </a>`;
   }
   if(prefix==='hi' && cls.id==='5'){
