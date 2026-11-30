@@ -369,6 +369,7 @@ function renderLesson(worldId, lessonId){
             <div style="background:#ffffff26;border-radius:14px;padding:8px 16px">🪙 +${qState.__coins||0}</div>
           </div>
           ${qState.__newBadges && qState.__newBadges.length ? `<div style="margin-top:16px">${qState.__newBadges.map(id=>{const a=ACHIEVEMENTS.find(x=>x.id===id); return a?`<div style="background:#ffffff26;border-radius:14px;padding:8px 14px;display:inline-block;margin:3px">${a.icon} ${a.title} unlocked!</div>`:'';}).join('')}</div>`:''}
+          ${typeof atlasTeachButton==='function' ? atlasTeachButton({subject:'ph', world:w, lesson, reward:(xp,coins)=>update({xp:STATE.xp+xp, coins:STATE.coins+coins})}) : ''}
           <div style="margin-top:20px"><a class="btn" style="background:#fff;color:#1a1030" href="#/ph/">Back to Progress Map</a></div>
         </div>
       </main>`;

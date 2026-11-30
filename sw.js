@@ -2,7 +2,7 @@
    and reopens instantly, while leaving Supabase/API calls untouched (always
    go to the network; the app already handles being offline for those). */
 
-const CACHE_VERSION = 'study-atlas-v49';
+const CACHE_VERSION = 'study-atlas-v50';
 
 const PRECACHE_URLS = [
   './',
@@ -16,6 +16,7 @@ const PRECACHE_URLS = [
   'shop.js',
   'leaderboard.js',
   'adaptive.js',
+  'teach.js',
   'studybot.js',
   'modules/lang.js',
   'modules/curriculum.js',
