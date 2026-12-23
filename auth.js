@@ -7,6 +7,7 @@
 
 let atlasUser = null;   // the current Supabase auth user, or null
 let atlasMode = 'login'; // 'login' | 'signup'
+let atlasOffline = false; // true when running from the saved login because the server can't be reached
 
 function atlasGate(){ return document.getElementById('auth-gate'); }
 
@@ -82,7 +83,9 @@ async function atlasHandleSubmit(e){
       atlasStartApp();
     }
   }catch(err){
-    renderAuthGate(err.message || 'Something went wrong. Try again.');
+    const unreachable = err.name === 'AuthRetryableFetchError' || /fetch|network/i.test(err.message || '');
+    renderAuthGate(unreachable ? "Can't reach the server. Check your internet, or try again later."
+      : err.message || 'Something went wrong. Try again.');
   }
 }
 
@@ -112,18 +115,65 @@ function renderNavProfile(){
     <button class="nav-logout" onclick="atlasLogout()">Log out</button>`;
 }
 
+/* The Supabase session saved on this device. supabase-js deletes it when the server rejects it,
+   but keeps it when the server simply can't be reached. */
+function atlasStoredUser(){
+  try{
+    const ref = new URL(SUPABASE_URL).hostname.split('.')[0];
+    return JSON.parse(localStorage.getItem('sb-' + ref + '-auth-token')).user || null;
+  }catch(e){ return null; }
+}
+
+function atlasShowStatus(message){
+  atlasGate().style.display = '';
+  atlasGate().innerHTML = `<div class="auth-gate"><div class="auth-card"><div class="badge">🗺</div>
+    <h1 class="font-display">The Study Atlas</h1><p class="sub">${atlasEscape(message)}</p></div></div>`;
+}
+
+function atlasShowOfflineNotice(){
+  const bar = document.createElement('div');
+  bar.id = 'atlas-offline-notice';
+  bar.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9000;width:max-content;'
+    + 'max-width:92vw;background:#1e1938;border:1px solid #fbbf24;border-radius:14px;padding:10px 14px;'
+    + 'display:flex;align-items:center;gap:12px;color:#f1eefc;font-size:13px';
+  bar.innerHTML = "<span>Offline mode: the server can't be reached, so progress is saved on this device only.</span>"
+    + '<button style="background:#fbbf24;color:#1e1938;border:none;border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer;white-space:nowrap">Retry</button>';
+  bar.querySelector('button').addEventListener('click', () => location.reload());
+  document.body.appendChild(bar);
+}
+
 async function atlasInit(){
-  const { data: { session } } = await atlasSB.auth.getSession();
+  atlasShowStatus('Opening your atlas…');
+  if(!atlasSB){
+    atlasShowStatus("Couldn't load. Connect to the internet and open the app again.");
+    return;
+  }
+  let session = null, unreachable = false;
+  try{
+    // an unreachable server makes getSession retry for half a minute, so don't wait that long
+    const result = await Promise.race([
+      atlasSB.auth.getSession(),
+      new Promise((resolve, reject) => setTimeout(() => reject(new Error('timeout')), 6000)),
+    ]);
+    session = result.data.session;
+    unreachable = !!result.error;
+  }catch(e){ unreachable = true; }
   atlasSB.auth.onAuthStateChange((event, sess) => {
     if(event === 'SIGNED_OUT'){
       atlasUser = null;
     }
   });
+  const saved = !session && unreachable ? atlasStoredUser() : null;
   if(session){
     atlasUser = session.user;
     atlasStartApp();
+  }else if(saved){
+    atlasOffline = true;
+    atlasUser = saved;
+    atlasStartApp();
+    atlasShowOfflineNotice();
   }else{
     atlasGate().style.display = '';
-    renderAuthGate();
+    renderAuthGate(unreachable ? "Can't reach the server right now. Try again in a little while." : null);
   }
 }

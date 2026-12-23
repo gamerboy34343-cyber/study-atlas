@@ -2161,7 +2161,7 @@ async function mountSubject(prefix){
   if(skin && typeof atlasOwns === 'function' && atlasOwns(skin.item)){
     Object.entries(skin.vars).forEach(([k,v]) => wrap.style.setProperty(k, v));
   }
-  if(typeof atlasLoadModuleReviews === 'function') await atlasLoadModuleReviews(prefix);
+  if(typeof atlasLoadModuleReviews === 'function' && !atlasOffline) await atlasLoadModuleReviews(prefix);
   window.SubjectApps[prefix].init();
 }
 
@@ -2187,8 +2187,10 @@ async function atlasStartApp(){
   document.getElementById('shell-nav').style.display = 'flex';
   document.getElementById('content').style.display = '';
   renderNavProfile();
-  await atlasLoadProfile();
-  await atlasLoadInventory();
+  if(!atlasOffline){ // these would hang while the server can't be reached
+    await atlasLoadProfile();
+    await atlasLoadInventory();
+  }
   atlasApplyTheme(atlasProfile && atlasProfile.equipped_theme || 'default');
   renderNavProfile();
   if(location.hash === '' || location.hash === '#' ) location.hash = '#/home';

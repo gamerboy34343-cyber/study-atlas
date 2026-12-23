@@ -2,9 +2,13 @@
    and reopens instantly, while leaving Supabase/API calls untouched (always
    go to the network; the app already handles being offline for those). */
 
-const CACHE_VERSION = 'study-atlas-v50';
+const CACHE_VERSION = 'study-atlas-v51';
+
+// The app can't start without this library, so it is kept on the device even though it is on a CDN.
+const SUPABASE_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
 
 const PRECACHE_URLS = [
+  SUPABASE_LIB,
   './',
   'index.html',
   'manifest.json',
@@ -152,6 +156,11 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return; // never intercept writes
+
+  if (req.url === SUPABASE_LIB) {
+    event.respondWith(caches.match(req).then((cached) => cached || fetch(req)));
+    return;
+  }
 
   const url = new URL(req.url);
   // Only handle same-origin app-shell files; everything else (Supabase,
